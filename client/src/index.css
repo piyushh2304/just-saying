@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Warm Cream (default light theme — matches Stitch screens) */
+:root {
+  --color-bg-rgb: 255 248 238;        /* #FFF8EE */
+  --color-bg-muted-rgb: 244 234 217;  /* #F4EAD9 */
+  --color-surface-rgb: 255 255 255;   /* #FFFFFF */
+  --color-ink-rgb: 26 26 46;          /* #1A1A2E */
+  --color-ink-muted-rgb: 69 69 91;    /* #45455B */
+  --color-border-rgb: 26 26 46;       /* #1A1A2E */
+  --color-shadow: #1A1A2E;
+  --dot-color: rgba(26, 26, 46, 0.14);
+
+  --color-violet-soft-rgb: 237 232 255; /* #EDE8FF */
+  --color-chili-soft-rgb: 255 229 229;  /* #FFE5E5 */
+  --color-amber-soft-rgb: 255 242 204;  /* #FFF2CC */
+  --color-lime-soft-rgb: 238 255 191;   /* #EEFFBF */
+}
+
+/* Midnight Arcade (dark theme) */
+.dark {
+  --color-bg-rgb: 18 18 32;           /* #121220 */
+  --color-bg-muted-rgb: 40 40 66;     /* #282842 */
+  --color-surface-rgb: 30 30 50;      /* #1E1E32 */
+  --color-ink-rgb: 245 243 255;       /* #F5F3FF */
+  --color-ink-muted-rgb: 184 184 212; /* #B8B8D4 */
+  --color-border-rgb: 10 10 20;       /* #0A0A14 */
+  --color-shadow: #0A0A14;
+  --dot-color: rgba(255, 255, 255, 0.08);
+
+  --color-violet-soft-rgb: 55 44 102;
+  --color-chili-soft-rgb: 84 36 44;
+  --color-amber-soft-rgb: 82 58 20;
+  --color-lime-soft-rgb: 48 70 22;
+}
+
+@layer base {
+  body {
+    @apply bg-dot-grid text-deep-ink font-body antialiased min-h-screen;
+    transition: background-color 180ms ease-out, color 180ms ease-out;
+  }
+}
+
+@layer components {
+  .bg-dot-grid {
+    background-color: rgb(var(--color-bg-rgb));
+    background-image: radial-gradient(var(--dot-color) 1.5px, transparent 1.5px);
+    background-size: 24px 24px;
+  }
+
+  .ink-card {
+    border: 2.5px solid rgb(var(--color-border-rgb));
+    box-shadow: 4px 4px 0px var(--color-shadow);
+  }
+
+  .ink-card-lg {
+    border: 3px solid rgb(var(--color-border-rgb));
+    box-shadow: 6px 6px 0px var(--color-shadow);
+  }
+
+  .ink-btn {
+    border: 2.5px solid rgb(var(--color-border-rgb));
+    box-shadow: 4px 4px 0px var(--color-shadow);
+    transition: transform 90ms ease-out, box-shadow 90ms ease-out;
+  }
+
+  .ink-btn:hover:not(:disabled) {
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0px var(--color-shadow);
+  }
+
+  .ink-btn:active:not(:disabled) {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px var(--color-shadow);
+  }
+
+  .ink-pill {
+    border: 2px solid rgb(var(--color-border-rgb));
+    box-shadow: 2px 2px 0px var(--color-shadow);
+  }
+
+  .ink-input {
+    border: 2.5px solid rgb(var(--color-border-rgb));
+    box-shadow: 3px 3px 0px var(--color-shadow);
+  }
+
+  .ink-input:focus {
+    outline: none;
+    box-shadow: 4px 4px 0px #7C5CFF;
+  }
+
+  .ink-avatar {
+    border: 2.5px solid rgb(var(--color-border-rgb));
+    box-shadow: 3px 3px 0px var(--color-shadow);
+  }
+}

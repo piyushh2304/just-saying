@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Round Reveal &amp; Burn Vote — Just Saying!</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .bg-dot-grid {
+      background-color: #FFF8EE;
+      background-image: radial-gradient(rgba(26, 26, 46, 0.14) 1.5px, transparent 1.5px);
+      background-size: 24px 24px;
+    }
+    .ink-card { border: 2.5px solid #1A1A2E; box-shadow: 4px 4px 0px #1A1A2E; }
+    .ink-card-lg { border: 3px solid #1A1A2E; box-shadow: 6px 6px 0px #1A1A2E; }
+    .ink-btn { border: 2.5px solid #1A1A2E; box-shadow: 4px 4px 0px #1A1A2E; transition: transform 90ms ease-out, box-shadow 90ms ease-out; }
+    .ink-btn:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0px #1A1A2E; }
+    .ink-btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0px #1A1A2E; }
+    .ink-pill { border: 2px solid #1A1A2E; box-shadow: 2px 2px 0px #1A1A2E; }
+  </style>
+</head>
+<body class="bg-dot-grid text-deep-ink font-body antialiased">
+  <div class="min-h-screen flex flex-col items-center justify-center p-gutter-lg gap-gutter-lg max-w-5xl mx-auto">
+
+    <!-- Center Comic Reveal Card -->
+    <main class="ink-card-lg bg-surface-card rounded-xl p-gutter-xl w-full flex flex-col gap-gutter-lg">
+
+      <!-- Revealed Phrase Header -->
+      <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-1">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="ink-pill bg-flame-amber text-deep-ink px-3 py-0.5 rounded-full font-label text-label-sm" data-design-text-token="label-sm">ROAST REVEALED</span>
+            <span class="ink-pill bg-amber-soft text-deep-ink px-3 py-0.5 rounded-full font-label text-label-sm" data-design-text-token="label-sm">🎯 Roasting: Rohan</span>
+          </div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-deep-ink">
+            "Rohan's 4am Taco Bell order"
+          </h1>
+        </div>
+
+        <span class="ink-pill bg-violet-soft px-3.5 py-1.5 rounded-full font-label text-label-sm text-deep-ink" data-design-text-token="label-sm">
+          Drawn by Maya
+        </span>
+      </header>
+
+      <!-- Drawing Thumbnail + Round Score Breakdown -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-stretch">
+        <!-- Finished Drawing Thumbnail -->
+        <div class="md:col-span-7 ink-card bg-surface-card rounded-xl p-gutter-md flex items-center justify-center">
+          <svg viewBox="0 0 560 360" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M85 65C70 72 65 92 78 105C90 117 110 112 115 98C98 102 85 88 85 65Z" fill="#FFAE00" stroke="#1A1A2E" stroke-width="4" stroke-linejoin="round"/>
+            <text x="135" y="95" fill="#1A1A2E" font-family="JetBrains Mono, monospace" font-weight="700" font-size="24">4:00 AM</text>
+            <path d="M160 260C160 175 390 175 390 260Z" fill="#FFAE00" stroke="#1A1A2E" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M175 245Q210 220 245 245T315 245T375 245" stroke="#B8FF00" stroke-width="8" stroke-linecap="round"/>
+            <circle cx="230" cy="225" r="8" fill="#FF4D4D" stroke="#1A1A2E" stroke-width="3"/>
+            <circle cx="315" cy="222" r="8" fill="#FF4D4D" stroke="#1A1A2E" stroke-width="3"/>
+            <circle cx="445" cy="175" r="24" fill="#FFF8EE" stroke="#1A1A2E" stroke-width="4"/>
+            <circle cx="437" cy="171" r="3" fill="#1A1A2E"/>
+            <circle cx="453" cy="171" r="3" fill="#1A1A2E"/>
+            <path d="M438 184Q445 191 452 184" stroke="#1A1A2E" stroke-width="3" stroke-linecap="round"/>
+            <path d="M445 199V260M445 215L405 230M445 215L475 235" stroke="#1A1A2E" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <!-- Round Score Breakdown -->
+        <div class="md:col-span-5 ink-card bg-warm-cream rounded-xl p-gutter-md flex flex-col justify-between gap-gutter-sm">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-deep-ink">Round Points</h2>
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="ink-pill bg-toxic-lime rounded-lg px-3 py-2 flex items-center justify-between">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-deep-ink">Rohan (1st guess)</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-deep-ink tabular-nums">+380</span>
+            </div>
+            <div class="ink-pill bg-surface-card rounded-lg px-3 py-2 flex items-center justify-between">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-deep-ink">Chloe</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-deep-ink tabular-nums">+310</span>
+            </div>
+            <div class="ink-pill bg-violet-soft rounded-lg px-3 py-2 flex items-center justify-between">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-deep-ink">Maya (Artist)</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">+290</span>
+            </div>
+            <div class="ink-pill bg-surface-card rounded-lg px-3 py-2 flex items-center justify-between">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-deep-ink">Devon</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-ink-muted tabular-nums">+140</span>
+            </div>
+            <div class="ink-pill bg-surface-card rounded-lg px-3 py-2 flex items-center justify-between">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-deep-ink">Zoe</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-ink-muted tabular-nums">+0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Three Interactive Burn Vote Buttons -->
+      <section class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md" aria-label="Burn Vote">
+        <button type="button" class="ink-btn bg-chili-soft rounded-xl px-5 py-4 flex items-center justify-between gap-2 cursor-pointer">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-deep-ink">🔥 Coldest Burn</span>
+          <span class="ink-pill bg-chili-red text-deep-ink px-3 py-0.5 rounded-full font-mono text-mono-sm" data-design-text-token="mono-sm">3</span>
+        </button>
+
+        <button type="button" class="ink-btn bg-violet-soft rounded-xl px-5 py-4 flex items-center justify-between gap-2 cursor-pointer">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-deep-ink">🎨 Picasso</span>
+          <span class="ink-pill bg-surface-card text-deep-ink px-3 py-0.5 rounded-full font-mono text-mono-sm" data-design-text-token="mono-sm">1</span>
+        </button>
+
+        <button type="button" class="ink-btn bg-amber-soft rounded-xl px-5 py-4 flex items-center justify-between gap-2 ring-2 ring-deep-ink cursor-pointer">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-deep-ink">😂 Too Accurate</span>
+          <span class="ink-pill bg-flame-amber text-deep-ink px-3 py-0.5 rounded-full font-mono text-mono-sm" data-design-text-token="mono-sm">4</span>
+        </button>
+      </section>
+
+      <!-- Next Turn Countdown Bar -->
+      <footer class="flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-ink-muted">Next turn in 5s...</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-deep-ink">Chloe is up next</span>
+        </div>
+        <div class="w-full h-3 rounded-full bg-cream-muted border-2 border-deep-ink overflow-hidden">
+          <div class="h-full w-4/5 bg-toxic-lime border-r-2 border-deep-ink"></div>
+        </div>
+      </footer>
+
+    </main>
+  </div>
+</body>
+</html>

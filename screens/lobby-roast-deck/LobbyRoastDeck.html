@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lobby &amp; Custom Roast Deck — Just Saying!</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .bg-dot-grid {
+      background-color: #FFF8EE;
+      background-image: radial-gradient(rgba(26, 26, 46, 0.14) 1.5px, transparent 1.5px);
+      background-size: 24px 24px;
+    }
+    .ink-card { border: 2.5px solid #1A1A2E; box-shadow: 4px 4px 0px #1A1A2E; }
+    .ink-btn { border: 2.5px solid #1A1A2E; box-shadow: 4px 4px 0px #1A1A2E; transition: transform 90ms ease-out, box-shadow 90ms ease-out; }
+    .ink-btn:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0px #1A1A2E; }
+    .ink-btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0px #1A1A2E; }
+    .ink-input { border: 2.5px solid #1A1A2E; box-shadow: 3px 3px 0px #1A1A2E; }
+    .ink-pill { border: 2px solid #1A1A2E; box-shadow: 2px 2px 0px #1A1A2E; }
+    .ink-avatar { border: 2.5px solid #1A1A2E; box-shadow: 3px 3px 0px #1A1A2E; }
+  </style>
+</head>
+<body class="bg-dot-grid text-deep-ink font-body antialiased">
+  <div class="min-h-screen flex flex-col justify-between p-gutter-lg max-w-7xl mx-auto gap-gutter-lg">
+
+    <!-- Top Bar -->
+    <header class="ink-card bg-surface-card rounded-xl px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="ink-pill w-9 h-9 rounded-lg bg-flame-amber flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md text-deep-ink" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+          </span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-ink">Just Saying!</span>
+        </div>
+
+        <button
+          type="button"
+          class="ink-pill bg-violet-soft px-4 py-1.5 rounded-full inline-flex items-center gap-gutter-sm cursor-pointer"
+          aria-label="Copy room code BURN-42"
+        >
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-ink-muted uppercase">Room</span>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-deep-ink">BURN-42</span>
+          <span class="material-symbols-outlined text-body-md text-deep-ink" aria-hidden="true">content_copy</span>
+        </button>
+
+        <span class="ink-pill bg-warm-cream px-3 py-1.5 rounded-full inline-flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-body-md text-deep-ink" aria-hidden="true">group</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-deep-ink">6 / 8 Players</span>
+        </span>
+      </div>
+
+      <button
+        data-component-id="button-destructive"
+        data-component-type="button"
+        data-component-variant="destructive"
+        type="button"
+        class="ink-btn inline-flex items-center gap-1.5 bg-chili-red text-deep-ink px-4 py-2 rounded font-label cursor-pointer"
+      >
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">logout</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Leave</span>
+      </button>
+    </header>
+
+    <!-- Main 65% / 35% Two-Column Grid -->
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start flex-1">
+
+      <!-- Left/Center (65% -> 8 cols): Player Grid + Avatar Builder -->
+      <section class="lg:col-span-8 flex flex-col gap-gutter-lg">
+        <!-- Player Grid Card -->
+        <article
+          data-component-id="card-elevated"
+          data-component-type="card"
+          data-component-variant="elevated"
+          class="ink-card bg-surface-card rounded-xl p-gutter-lg flex flex-col gap-gutter-md"
+        >
+          <header class="flex items-center justify-between gap-gutter-md">
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-ink">Squad Lineup</h1>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-ink-muted">6 ready to roast</span>
+          </header>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-gutter-md">
+            <!-- Player 1: Maya (HOST) -->
+            <div class="ink-card bg-violet-soft rounded-lg p-gutter-md flex flex-col items-center gap-gutter-sm relative">
+              <span class="ink-pill absolute -top-2.5 right-3 bg-flame-amber text-deep-ink px-2.5 py-0.5 rounded-full inline-flex items-center gap-1">
+                <span class="material-symbols-outlined text-label-sm" aria-hidden="true">crown</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">HOST</span>
+              </span>
+              <div class="ink-avatar w-16 h-16 rounded-lg bg-surface-card flex items-center justify-center">
+                <svg viewBox="0 0 64 64" class="w-14 h-14" fill="none"><rect x="14" y="18" width="36" height="34" rx="14" fill="#7C5CFF" stroke="#1A1A2E" stroke-width="3"/><rect x="19" y="27" width="11" height="8" rx="3" fill="#FFF" stroke="#1A1A2E" stroke-width="2.5"/><rect x="34" y="27" width="11" height="8" rx="3" fill="#FFF" stroke="#1A1A2E" stroke-width="2.5"/><circle cx="24.5" cy="31" r="2" fill="#1A1A2E"/><circle cx="39.5" cy="31" r="2" fill="#1A1A2E"/><path d="M25 42Q32 46 39 42" stroke="#1A1A2E" stroke-width="3" stroke-linecap="round"/></svg>
+              </div>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-deep-ink">Maya</span>
+              <span class="ink-pill bg-toxic-lime text-deep-ink px-3 py-0.5 rounded-full font-label text-label-sm" data-design-text-token="label-sm">READY</span>
+            </div>
+
+            <!-- Player 2: Rohan -->
+            <div class="ink-card bg-surface-card rounded-lg p-gutter-md flex flex-col items-center gap-gutter-sm">
+              <div class="ink-avatar w-16 h-16 rounded-lg bg-amber-soft flex items-center justify-center">
+                <svg viewBox="0 0 64 64" class="w-14 h-14" fill="none"><circle cx="32" cy="34" r="18" fill="#FFAE00" stroke="#1A1A2E" stroke-width="3"/><circle cx="25" cy="31" r="3" fill="#1A1A2E"/><circle cx="39" cy="31" r="3" fill="#1A1A2E"/><path d="M25 41C28 44 36 44 39 41" stroke="#1A1A2E" stroke-width="3" stroke-linecap="round"/><path d="M20 19L24 11L32 16L40 11L44 19" fill="#B8FF00" stroke="#1A1A2E" stroke-width="2.5" stroke-linejoin="round"/></svg>
+              </div>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-deep-ink">Rohan</span>
+              <span class="ink-pill bg-toxic-lime text-deep-ink px-3 py-0.5 rounded-full font-label text-label-sm" data-design-text-token="label-sm">READY</span>
+            </div>
+
+            <!-- Player 3: Chloe -->
+            <div class="ink-card bg-surface-card rounded-lg p-gutter-md flex flex-col items-center gap-gutter-sm">
+              <div class="ink-avatar w-16 h-16 rounded-lg bg-lime-soft flex items-center justify-center">
+                <svg viewBox="0 0 64 64" class="w-14 h-14" fill="none"><rect x="15" y="20" width="34" height="32" rx="10" fill="#B8FF00" stroke="#1A1A2E" stroke-width="3"/><path d="M16 23C16 14 48 14 48 23Z" fill="#7C5CFF" stroke="#1A1A2E" stroke-width="2.5"/><path d="M46 23H55" stroke="#1A1A2E" stroke-width="3" stroke-linecap="round"/><circle cx="26" cy="34" r="2.5" fill="#1A1A2E"/><circle cx="38" cy="34" r="2.5" fill="#1A1A2E"/><path d="M27 42H37" stroke="#1A1A2E" stroke-width="3" stroke-linecap="round"/></svg>
+              </div>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-deep-ink">Chloe</span>
+              <span class="ink-pill bg-toxic-lime text-deep-ink px-3 py-0.5 rounded-full font-label text-label-sm" data-design-text-token="label-sm">READY</span>
+            </div>
+
+            <!-- Player 4: Devon -->
+            <div class="ink-card bg-surface-card rounded-lg p-gutter-md flex flex-col items-center gap-gutter-sm">
+              <div class="ink-avatar w-16 h-16 rounded-lg bg-chili-soft flex items-center justify-center">
+                <svg viewBox="0 0 64 64" class="w-14 h-14" fill="none"><circle cx="32" cy="34" r="18" fill="#FF4D4D" stroke="#1A1A2E" stroke-width="3"/><circle cx="25" cy="32" r="2.8" fill="#1A1A2E"/><circle cx="39" cy="32" r="2.8" fill="#1A1A2E"/><ellipse cx="32" cy="42" rx="5" ry="3.5" fill="#FFF" stroke="#1A1A2E" stroke-width="2.5"/><path d="M49 20C52 24 52 28 49 28C46 28 46 24 49 20Z" fill="#7C5CFF" stroke="#1A1A2E" stroke-width="2"/></svg>
+              </div>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-deep-ink">Devon</span>
+              <span class="ink-pill bg-toxic-lime text-deep-ink px-3 py-0.5 rounded-full font-label text-label-sm" data-design-text-token="label-sm">READY</span>
+            </div>
+
+            <!-- Player 5: Zoe -->
+            <div class="ink-card bg-surface-card rounded-lg p-gutter-md flex flex-col items-center gap-gutter-sm">
+              <div class="ink-avatar w-16 h-16 rounded-lg bg-warm-cream flex items-center justify-center">
+                <svg viewBox="0 0 64 64" class="w-14 h-14" fill="none"><rect x="16" y="19" width="32" height="33" rx="16" fill="#FFF2CC" stroke="#1A1A2E" stroke-width="3"/><circle cx="26" cy="33" r="2.5" fill="#1A1A2E"/><circle cx="38" cy="33" r="2.5" fill="#1A1A2E"/><path d="M26 41C29 44 35 44 38 41" stroke="#1A1A2E" stroke-width="2.5" stroke-linecap="round"/><path d="M13 31V24C13 13 51 13 51 24V31" stroke="#1A1A2E" stroke-width="3"/><rect x="10" y="28" width="6" height="10" rx="3" fill="#FFAE00" stroke="#1A1A2E" stroke-width="2"/><rect x="48" y="28" width="6" height="10" rx="3" fill="#FFAE00" stroke="#1A1A2E" stroke-width="2"/></svg>
+              </div>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-deep-ink">Zoe</span>
+              <span class="ink-pill bg-toxic-lime text-deep-ink px-3 py-0.5 rounded-full font-label text-label-sm" data-design-text-token="label-sm">READY</span>
+            </div>
+
+            <!-- Player 6: Sam -->
+            <div class="ink-card bg-surface-card rounded-lg p-gutter-md flex flex-col items-center gap-gutter-sm">
+              <div class="ink-avatar w-16 h-16 rounded-lg bg-violet-soft flex items-center justify-center">
+                <svg viewBox="0 0 64 64" class="w-14 h-14" fill="none"><circle cx="32" cy="36" r="16" fill="#EDE8FF" stroke="#1A1A2E" stroke-width="3"/><path d="M17 26C17 16 47 16 47 26Z" fill="#FF4D4D" stroke="#1A1A2E" stroke-width="2.5"/><circle cx="26" cy="35" r="2.5" fill="#1A1A2E"/><circle cx="38" cy="35" r="2.5" fill="#1A1A2E"/><path d="M27 43L32 40L37 43" stroke="#1A1A2E" stroke-width="2.5" stroke-linecap="round"/></svg>
+              </div>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-deep-ink">Sam</span>
+              <span class="ink-pill bg-toxic-lime text-deep-ink px-3 py-0.5 rounded-full font-label text-label-sm" data-design-text-token="label-sm">READY</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Inline Avatar Builder Panel -->
+        <article
+          data-component-id="card-elevated"
+          data-component-type="card"
+          data-component-variant="elevated"
+          class="ink-card bg-surface-card rounded-xl p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-lg"
+        >
+          <div class="flex items-center gap-gutter-md">
+            <div class="ink-avatar w-20 h-20 rounded-xl bg-violet-soft flex items-center justify-center">
+              <svg viewBox="0 0 64 64" class="w-16 h-16" fill="none"><rect x="14" y="18" width="36" height="34" rx="14" fill="#7C5CFF" stroke="#1A1A2E" stroke-width="3"/><rect x="19" y="27" width="11" height="8" rx="3" fill="#FFF" stroke="#1A1A2E" stroke-width="2.5"/><rect x="34" y="27" width="11" height="8" rx="3" fill="#FFF" stroke="#1A1A2E" stroke-width="2.5"/><circle cx="24.5" cy="31" r="2" fill="#1A1A2E"/><circle cx="39.5" cy="31" r="2" fill="#1A1A2E"/><path d="M25 42Q32 46 39 42" stroke="#1A1A2E" stroke-width="3" stroke-linecap="round"/></svg>
+            </div>
+            <div class="flex flex-col gap-1">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-deep-ink">Avatar Builder</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-ink-muted">Customize your doodle before tip-off.</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button type="button" class="ink-pill bg-warm-cream px-3 py-2 rounded font-label text-label-sm text-deep-ink inline-flex items-center gap-1 cursor-pointer">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">shapes</span>
+              <span data-design-text-token="label-sm">Shape</span>
+            </button>
+            <button type="button" class="ink-pill bg-warm-cream px-3 py-2 rounded font-label text-label-sm text-deep-ink inline-flex items-center gap-1 cursor-pointer">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">visibility</span>
+              <span data-design-text-token="label-sm">Eyes</span>
+            </button>
+            <button type="button" class="ink-pill bg-warm-cream px-3 py-2 rounded font-label text-label-sm text-deep-ink inline-flex items-center gap-1 cursor-pointer">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">sentiment_very_satisfied</span>
+              <span data-design-text-token="label-sm">Mouth</span>
+            </button>
+            <button type="button" class="ink-pill bg-warm-cream px-3 py-2 rounded font-label text-label-sm text-deep-ink inline-flex items-center gap-1 cursor-pointer">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">eyeglasses</span>
+              <span data-design-text-token="label-sm">Accessory</span>
+            </button>
+
+            <div class="flex items-center gap-1.5 pl-gutter-sm">
+              <button type="button" aria-label="Violet swatch" class="w-7 h-7 rounded-full bg-electric-violet border-2 border-deep-ink ring-2 ring-deep-ink ring-offset-1 cursor-pointer"></button>
+              <button type="button" aria-label="Amber swatch" class="w-7 h-7 rounded-full bg-flame-amber border-2 border-deep-ink cursor-pointer"></button>
+              <button type="button" aria-label="Lime swatch" class="w-7 h-7 rounded-full bg-toxic-lime border-2 border-deep-ink cursor-pointer"></button>
+              <button type="button" aria-label="Chili swatch" class="w-7 h-7 rounded-full bg-chili-red border-2 border-deep-ink cursor-pointer"></button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Right (35% -> 4 cols): Game Settings + Secret Roast Deck -->
+      <aside class="lg:col-span-4 flex flex-col gap-gutter-lg">
+        <!-- (a) Game Settings -->
+        <article
+          data-component-id="card-elevated"
+          data-component-type="card"
+          data-component-variant="elevated"
+          class="ink-card bg-surface-card rounded-xl p-gutter-lg flex flex-col gap-gutter-md"
+        >
+          <header class="flex items-center justify-between">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-ink">Game Settings</h2>
+            <span class="material-symbols-outlined text-title-md text-ink-muted" aria-hidden="true">tune</span>
+          </header>
+
+          <!-- Rounds Slider -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <label for="rounds-slider" data-design-text-token="label-lg" class="font-label text-label-lg text-deep-ink">Rounds</label>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary">3 Rounds</span>
+            </div>
+            <input id="rounds-slider" type="range" min="1" max="5" value="3" class="w-full accent-primary cursor-pointer">
+          </div>
+
+          <!-- Draw Time Pills -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-deep-ink">Draw Time</span>
+            <div class="grid grid-cols-3 gap-gutter-sm">
+              <button type="button" class="ink-pill bg-warm-cream text-deep-ink py-2 rounded font-mono text-mono-sm cursor-pointer">60s</button>
+              <button type="button" class="ink-pill bg-primary text-on-primary py-2 rounded font-mono text-mono-sm cursor-pointer">80s</button>
+              <button type="button" class="ink-pill bg-warm-cream text-deep-ink py-2 rounded font-mono text-mono-sm cursor-pointer">100s</button>
+            </div>
+          </div>
+
+          <!-- Spice Level Selector -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-deep-ink">Spice Level</span>
+            <div class="grid grid-cols-3 gap-gutter-sm">
+              <button type="button" class="ink-pill bg-lime-soft text-deep-ink py-2 rounded font-label text-label-sm cursor-pointer">Mild</button>
+              <button type="button" class="ink-pill bg-flame-amber text-deep-ink py-2 rounded font-label text-label-sm cursor-pointer">Spicy</button>
+              <button type="button" class="ink-pill bg-chili-soft text-deep-ink py-2 rounded font-label text-label-sm cursor-pointer">Savage</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- (b) Secret Roast Deck -->
+        <article
+          data-component-id="card-action"
+          data-component-type="card"
+          data-component-variant="action"
+          class="ink-card bg-surface-card rounded-xl p-gutter-lg flex flex-col gap-gutter-md"
+        >
+          <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-ink">Secret Roast Deck</h2>
+            <span
+              data-component-id="badge-numeric"
+              data-component-type="badge"
+              data-component-variant="numeric"
+              role="status"
+              class="ink-pill bg-violet-soft px-2.5 py-1 rounded-full shrink-0"
+            >
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-deep-ink">5 custom roasts added</span>
+            </span>
+          </header>
+
+          <p data-design-text-token="body-md" class="font-body text-body-md text-ink-muted">
+            Slip inside jokes into the blind deck. Nobody sees who wrote them.
+          </p>
+
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-deep-ink">Inside-joke prompt</span>
+            <input type="text" placeholder="e.g. Rohan's 4am Taco Bell order" class="ink-input bg-warm-cream text-deep-ink placeholder:text-ink-muted rounded px-3 py-2.5 font-body text-body-md">
+          </label>
+
+          <label class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-deep-ink">Target friend (optional)</span>
+            <select class="ink-input bg-surface-card text-deep-ink rounded px-3 py-2.5 font-body text-body-md">
+              <option>Any Friend</option>
+              <option selected>Rohan</option>
+              <option>Chloe</option>
+              <option>Devon</option>
+              <option>Zoe</option>
+              <option>Sam</option>
+            </select>
+          </label>
+
+          <button
+            data-component-id="button-with-icon"
+            data-component-type="button"
+            data-component-variant="with-icon"
+            type="button"
+            class="ink-btn w-full inline-flex items-center justify-center gap-gutter-sm bg-flame-amber text-deep-ink px-5 py-3 rounded font-label cursor-pointer"
+          >
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Add Secretly</span>
+          </button>
+        </article>
+      </aside>
+    </main>
+
+    <!-- Prominent Bottom CTA -->
+    <footer class="w-full flex items-center justify-end">
+      <button
+        data-component-id="button-primary"
+        data-component-type="button"
+        data-component-variant="primary"
+        type="button"
+        class="ink-btn w-full sm:w-auto min-w-72 inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-8 py-4 rounded font-label cursor-pointer"
+      >
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">play_arrow</span>
+        <span data-design-text-token="headline-md" class="font-headline text-headline-md">Start Game</span>
+      </button>
+    </footer>
+  </div>
+</body>
+</html>

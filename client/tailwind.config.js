@@ -1,0 +1,80 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  darkMode: 'class',
+  content: ['./index.html', './src/**/*.{ts,tsx}'],
+  theme: {
+    extend: {
+      colors: {
+        // Core theme surfaces using RGB channels so opacity modifiers (e.g. bg-deep-ink/45) work
+        'warm-cream': 'rgb(var(--color-bg-rgb) / <alpha-value>)',
+        'cream-muted': 'rgb(var(--color-bg-muted-rgb) / <alpha-value>)',
+        'surface-card': 'rgb(var(--color-surface-rgb) / <alpha-value>)',
+        'deep-ink': 'rgb(var(--color-ink-rgb) / <alpha-value>)',
+        'ink-muted': 'rgb(var(--color-ink-muted-rgb) / <alpha-value>)',
+        'ink-border': 'rgb(var(--color-border-rgb) / <alpha-value>)',
+
+        // Fixed high-contrast brand & game accents (stay punchy in both light and dark modes)
+        primary: '#603CE2',
+        'on-primary': '#FFFFFF',
+        'electric-violet': '#7C5CFF',
+        'violet-soft': 'rgb(var(--color-violet-soft-rgb) / <alpha-value>)',
+        'chili-red': '#FF4D4D',
+        'chili-soft': 'rgb(var(--color-chili-soft-rgb) / <alpha-value>)',
+        'flame-amber': '#FFAE00',
+        'amber-soft': 'rgb(var(--color-amber-soft-rgb) / <alpha-value>)',
+        'toxic-lime': '#B8FF00',
+        'lime-soft': 'rgb(var(--color-lime-soft-rgb) / <alpha-value>)',
+        'dark-ink': '#1A1A2E',
+      },
+      borderRadius: {
+        sm: '8px',
+        DEFAULT: '12px',
+        md: '14px',
+        lg: '16px',
+        xl: '20px',
+        full: '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        section: '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        display: ['"Bricolage Grotesque"', 'sans-serif'],
+        headline: ['"Bricolage Grotesque"', 'sans-serif'],
+        title: ['"Bricolage Grotesque"', 'sans-serif'],
+        body: ['"Bricolage Grotesque"', 'sans-serif'],
+        label: ['"Bricolage Grotesque"', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.02em', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.01em', fontWeight: '800' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'title-md': ['18px', { lineHeight: '24px', fontWeight: '700' }],
+        'body-md': ['15px', { lineHeight: '22px', fontWeight: '500' }],
+        'label-lg': ['15px', { lineHeight: '20px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '700' }],
+        'mono-lg': ['24px', { lineHeight: '30px', letterSpacing: '0.08em', fontWeight: '700' }],
+        'mono-md': ['16px', { lineHeight: '22px', fontWeight: '700' }],
+        'mono-sm': ['13px', { lineHeight: '18px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        press: '90ms',
+        'surface-enter': '220ms',
+        'reaction-float': '1400ms',
+      },
+      transitionTimingFunction: {
+        press: 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'reaction-float': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+      },
+    },
+  },
+  plugins: [],
+};

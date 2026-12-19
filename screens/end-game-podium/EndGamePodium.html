@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>End-of-Game Podium &amp; Roast Card — Just Saying!</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .bg-dot-grid {
+      background-color: #FFF8EE;
+      background-image: radial-gradient(rgba(26, 26, 46, 0.14) 1.5px, transparent 1.5px);
+      background-size: 24px 24px;
+    }
+    .ink-card { border: 2.5px solid #1A1A2E; box-shadow: 4px 4px 0px #1A1A2E; }
+    .ink-btn { border: 2.5px solid #1A1A2E; box-shadow: 4px 4px 0px #1A1A2E; transition: transform 90ms ease-out, box-shadow 90ms ease-out; }
+    .ink-btn:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0px #1A1A2E; }
+    .ink-btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0px #1A1A2E; }
+    .ink-pill { border: 2px solid #1A1A2E; box-shadow: 2px 2px 0px #1A1A2E; }
+    .ink-avatar { border: 2.5px solid #1A1A2E; box-shadow: 3px 3px 0px #1A1A2E; }
+  </style>
+</head>
+<body class="bg-dot-grid text-deep-ink font-body antialiased">
+  <div class="min-h-screen flex flex-col justify-between p-gutter-lg max-w-7xl mx-auto gap-gutter-lg">
+
+    <!-- Header -->
+    <header class="flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="ink-pill w-10 h-10 rounded-lg bg-flame-amber flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md text-deep-ink" style="font-variation-settings: 'FILL' 1;">emoji_events</span>
+        </span>
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-deep-ink">Final Standings</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-ink-muted">Room BURN-42 • 3 Rounds Complete</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <span class="ink-pill bg-chili-soft px-3 py-1 rounded-full font-label text-label-sm text-deep-ink" data-design-text-token="label-sm">🏆 Coldest Roaster: Maya</span>
+        <span class="ink-pill bg-lime-soft px-3 py-1 rounded-full font-label text-label-sm text-deep-ink" data-design-text-token="label-sm">⚡ Speed Demon: Rohan</span>
+        <span class="ink-pill bg-amber-soft px-3 py-1 rounded-full font-label text-label-sm text-deep-ink" data-design-text-token="label-sm">🖍️ Worst Artist: Devon</span>
+      </div>
+    </header>
+
+    <!-- Main Grid: Podium + Gallery of Shame (Left) & Shareable Roast Card (Right) -->
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start flex-1">
+
+      <!-- Left 8 cols: Podium + Gallery of Shame -->
+      <section class="lg:col-span-8 flex flex-col gap-gutter-lg">
+        <!-- Stepped 1st/2nd/3rd Podium -->
+        <article class="ink-card bg-surface-card rounded-xl p-gutter-xl relative overflow-hidden">
+          <!-- Confetti accents -->
+          <div class="absolute top-4 left-8 w-3 h-3 rounded-sm bg-toxic-lime border border-deep-ink rotate-12" aria-hidden="true"></div>
+          <div class="absolute top-8 right-12 w-3.5 h-3.5 rounded-full bg-flame-amber border border-deep-ink" aria-hidden="true"></div>
+          <div class="absolute top-12 left-1/3 w-3 h-3 rounded-sm bg-electric-violet border border-deep-ink -rotate-12" aria-hidden="true"></div>
+
+          <div class="grid grid-cols-3 gap-gutter-md items-end pt-gutter-lg">
+            <!-- 2nd Place: Maya -->
+            <div class="flex flex-col items-center gap-gutter-sm">
+              <div class="ink-avatar w-16 h-16 rounded-xl bg-violet-soft flex items-center justify-center">
+                <svg viewBox="0 0 64 64" class="w-14 h-14" fill="none"><rect x="14" y="18" width="36" height="34" rx="14" fill="#7C5CFF" stroke="#1A1A2E" stroke-width="3"/><circle cx="25" cy="31" r="2.5" fill="#1A1A2E"/><circle cx="39" cy="31" r="2.5" fill="#1A1A2E"/><path d="M25 42Q32 46 39 42" stroke="#1A1A2E" stroke-width="3" stroke-linecap="round"/></svg>
+              </div>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-deep-ink">Maya</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-ink-muted tabular-nums">3,410 pts</span>
+              <div class="ink-card w-full h-28 bg-violet-soft rounded-t-xl flex items-center justify-center">
+                <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-deep-ink">#2</span>
+              </div>
+            </div>
+
+            <!-- 1st Place: Rohan -->
+            <div class="flex flex-col items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-headline-lg text-flame-amber" style="font-variation-settings: 'FILL' 1;" aria-label="1st place crown">crown</span>
+              <div class="ink-avatar w-20 h-20 rounded-xl bg-amber-soft flex items-center justify-center">
+                <svg viewBox="0 0 64 64" class="w-16 h-16" fill="none"><circle cx="32" cy="34" r="18" fill="#FFAE00" stroke="#1A1A2E" stroke-width="3"/><circle cx="25" cy="31" r="3" fill="#1A1A2E"/><circle cx="39" cy="31" r="3" fill="#1A1A2E"/><path d="M25 41C28 44 36 44 39 41" stroke="#1A1A2E" stroke-width="3" stroke-linecap="round"/></svg>
+              </div>
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-ink">Rohan</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">3,890 pts</span>
+              <div class="ink-card w-full h-36 bg-flame-amber rounded-t-xl flex items-center justify-center">
+                <span data-design-text-token="display-lg-mobile" class="font-headline text-display-lg-mobile text-deep-ink">#1</span>
+              </div>
+            </div>
+
+            <!-- 3rd Place: Chloe -->
+            <div class="flex flex-col items-center gap-gutter-sm">
+              <div class="ink-avatar w-16 h-16 rounded-xl bg-lime-soft flex items-center justify-center">
+                <svg viewBox="0 0 64 64" class="w-14 h-14" fill="none"><rect x="15" y="20" width="34" height="32" rx="10" fill="#B8FF00" stroke="#1A1A2E" stroke-width="3"/><circle cx="26" cy="34" r="2.5" fill="#1A1A2E"/><circle cx="38" cy="34" r="2.5" fill="#1A1A2E"/><path d="M27 42H37" stroke="#1A1A2E" stroke-width="3" stroke-linecap="round"/></svg>
+              </div>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-deep-ink">Chloe</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-ink-muted tabular-nums">3,120 pts</span>
+              <div class="ink-card w-full h-24 bg-lime-soft rounded-t-xl flex items-center justify-center">
+                <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-deep-ink">#3</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Gallery of Shame Horizontal Strip -->
+        <article class="ink-card bg-surface-card rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-deep-ink">Gallery of Shame</h2>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-ink-muted">Tap any sketch to replay</span>
+          </header>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+            <button type="button" class="ink-card bg-warm-cream rounded-lg p-3 flex flex-col gap-2 text-left cursor-pointer">
+              <div class="bg-surface-card rounded border-2 border-deep-ink h-28 flex items-center justify-center relative">
+                <svg viewBox="0 0 180 100" class="w-36 h-20" fill="none"><path d="M40 75C40 40 140 40 140 75Z" fill="#FFAE00" stroke="#1A1A2E" stroke-width="3"/><circle cx="75" cy="60" r="4" fill="#FF4D4D" stroke="#1A1A2E" stroke-width="2"/></svg>
+                <span class="ink-pill absolute bottom-2 right-2 w-7 h-7 rounded-full bg-toxic-lime flex items-center justify-center">
+                  <span class="material-symbols-outlined text-body-md text-deep-ink">play_arrow</span>
+                </span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-deep-ink">4am Taco Bell</span>
+            </button>
+
+            <button type="button" class="ink-card bg-warm-cream rounded-lg p-3 flex flex-col gap-2 text-left cursor-pointer">
+              <div class="bg-surface-card rounded border-2 border-deep-ink h-28 flex items-center justify-center relative">
+                <svg viewBox="0 0 180 100" class="w-36 h-20" fill="none"><circle cx="90" cy="50" r="24" fill="#EDE8FF" stroke="#1A1A2E" stroke-width="3"/><path d="M75 30L90 15L105 30" stroke="#FF4D4D" stroke-width="4" stroke-linecap="round"/></svg>
+                <span class="ink-pill absolute bottom-2 right-2 w-7 h-7 rounded-full bg-toxic-lime flex items-center justify-center">
+                  <span class="material-symbols-outlined text-body-md text-deep-ink">play_arrow</span>
+                </span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-deep-ink">2027 Hairline</span>
+            </button>
+
+            <button type="button" class="ink-card bg-warm-cream rounded-lg p-3 flex flex-col gap-2 text-left cursor-pointer">
+              <div class="bg-surface-card rounded border-2 border-deep-ink h-28 flex items-center justify-center relative">
+                <svg viewBox="0 0 180 100" class="w-36 h-20" fill="none"><rect x="65" y="25" width="50" height="50" rx="10" fill="#B8FF00" stroke="#1A1A2E" stroke-width="3"/><text x="74" y="56" fill="#1A1A2E" font-family="JetBrains Mono" font-weight="700" font-size="16">14!</text></svg>
+                <span class="ink-pill absolute bottom-2 right-2 w-7 h-7 rounded-full bg-toxic-lime flex items-center justify-center">
+                  <span class="material-symbols-outlined text-body-md text-deep-ink">play_arrow</span>
+                </span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-deep-ink">14 Unread Alarms</span>
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <!-- Right 4 cols: Shareable Vertical Roast Card + Actions -->
+      <aside class="lg:col-span-4 flex flex-col gap-gutter-md">
+        <!-- Vertical Roast Card Preview -->
+        <article class="ink-card bg-primary text-on-primary rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider">Just Saying!</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">BURN-42</span>
+          </div>
+
+          <div class="ink-card bg-surface-card text-deep-ink rounded-lg p-gutter-md flex flex-col items-center gap-gutter-sm text-center">
+            <span class="ink-pill bg-flame-amber px-3 py-0.5 rounded-full font-label text-label-sm" data-design-text-token="label-sm">🔥 COLDEST BURN</span>
+            <svg viewBox="0 0 180 100" class="w-40 h-24" fill="none"><path d="M40 75C40 40 140 40 140 75Z" fill="#FFAE00" stroke="#1A1A2E" stroke-width="3"/><circle cx="75" cy="60" r="4" fill="#FF4D4D" stroke="#1A1A2E" stroke-width="2"/></svg>
+            <p data-design-text-token="title-md" class="font-title text-title-md text-deep-ink">"Rohan's 4am Taco Bell order"</p>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-ink-muted">Drawn by Maya • 4 Too Accurate votes</span>
+          </div>
+
+          <div class="flex items-center justify-between text-on-primary">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Champion: Rohan</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">3,890 PTS</span>
+          </div>
+        </article>
+
+        <!-- Primary Actions -->
+        <button
+          data-component-id="button-secondary"
+          data-component-type="button"
+          data-component-variant="secondary"
+          type="button"
+          class="ink-btn w-full inline-flex items-center justify-center gap-gutter-sm bg-toxic-lime text-deep-ink px-6 py-3.5 rounded font-label cursor-pointer"
+        >
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Download Roast Card</span>
+        </button>
+
+        <button
+          data-component-id="button-primary"
+          data-component-type="button"
+          data-component-variant="primary"
+          type="button"
+          class="ink-btn w-full inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-6 py-3.5 rounded font-label cursor-pointer"
+        >
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">replay</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Play Again</span>
+        </button>
+      </aside>
+
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pick a Roast! — Just Saying!</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .bg-dot-grid {
+      background-color: #FFF8EE;
+      background-image: radial-gradient(rgba(26, 26, 46, 0.14) 1.5px, transparent 1.5px);
+      background-size: 24px 24px;
+    }
+    .ink-card { border: 2.5px solid #1A1A2E; box-shadow: 4px 4px 0px #1A1A2E; }
+    .ink-card-lg { border: 3px solid #1A1A2E; box-shadow: 6px 6px 0px #1A1A2E; }
+    .ink-card-interactive { border: 2.5px solid #1A1A2E; box-shadow: 4px 4px 0px #1A1A2E; transition: transform 90ms ease-out, box-shadow 90ms ease-out; }
+    .ink-card-interactive:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0px #1A1A2E; }
+    .ink-pill { border: 2px solid #1A1A2E; box-shadow: 2px 2px 0px #1A1A2E; }
+    .ink-input { border: 2.5px solid #1A1A2E; box-shadow: 3px 3px 0px #1A1A2E; }
+    .ink-btn { border: 2.5px solid #1A1A2E; box-shadow: 3px 3px 0px #1A1A2E; }
+  </style>
+</head>
+<body class="bg-dot-grid text-deep-ink font-body antialiased">
+  <div class="min-h-screen relative flex items-center justify-center p-gutter-lg overflow-hidden">
+
+    <!-- Dimmed Background Game Shell Preview -->
+    <div class="absolute inset-0 p-gutter-md opacity-25 pointer-events-none select-none flex flex-col gap-gutter-md" aria-hidden="true">
+      <div class="ink-card bg-surface-card rounded-xl h-14 w-full"></div>
+      <div class="flex-1 grid grid-cols-[220px_1fr_280px] gap-gutter-md">
+        <div class="ink-card bg-surface-card rounded-xl"></div>
+        <div class="ink-card bg-surface-card rounded-xl"></div>
+        <div class="ink-card bg-surface-card rounded-xl"></div>
+      </div>
+    </div>
+
+    <!-- Scrim -->
+    <div class="absolute inset-0 bg-deep-ink/45"></div>
+
+    <!-- Centered Prompt Picker Modal Card -->
+    <main
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      class="ink-card-lg relative z-10 bg-surface-card rounded-xl p-gutter-xl w-full max-w-3xl flex flex-col gap-gutter-lg"
+    >
+      <!-- Modal Header & 15s Countdown Bar -->
+      <header class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="ink-pill w-10 h-10 rounded-lg bg-flame-amber flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-md text-deep-ink" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+            </span>
+            <h1 id="modal-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-deep-ink">Pick a Roast!</h1>
+          </div>
+
+          <span class="ink-pill bg-chili-soft px-3.5 py-1.5 rounded-full font-mono text-mono-md text-deep-ink tabular-nums" data-design-text-token="mono-md">
+            15s
+          </span>
+        </div>
+
+        <!-- 15s Countdown Progress Bar -->
+        <div class="w-full h-3.5 rounded-full bg-cream-muted border-2 border-deep-ink overflow-hidden">
+          <div class="h-full w-3/4 bg-flame-amber border-r-2 border-deep-ink"></div>
+        </div>
+      </header>
+
+      <!-- Who are you roasting? Horizontal Friend Chips -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-ink-muted">Who are you roasting?</h2>
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <!-- Selected: Rohan -->
+          <button type="button" class="ink-pill bg-electric-violet text-deep-ink bg-violet-soft px-3.5 py-2 rounded-full inline-flex items-center gap-2 ring-2 ring-deep-ink cursor-pointer">
+            <span class="w-6 h-6 rounded bg-amber-soft border-2 border-deep-ink flex items-center justify-center font-label text-label-sm">R</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-deep-ink">Rohan</span>
+          </button>
+
+          <button type="button" class="ink-pill bg-warm-cream px-3.5 py-2 rounded-full inline-flex items-center gap-2 cursor-pointer">
+            <span class="w-6 h-6 rounded bg-lime-soft border-2 border-deep-ink flex items-center justify-center font-label text-label-sm">C</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-deep-ink">Chloe</span>
+          </button>
+
+          <button type="button" class="ink-pill bg-warm-cream px-3.5 py-2 rounded-full inline-flex items-center gap-2 cursor-pointer">
+            <span class="w-6 h-6 rounded bg-chili-soft border-2 border-deep-ink flex items-center justify-center font-label text-label-sm">D</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-deep-ink">Devon</span>
+          </button>
+
+          <button type="button" class="ink-pill bg-warm-cream px-3.5 py-2 rounded-full inline-flex items-center gap-2 cursor-pointer">
+            <span class="w-6 h-6 rounded bg-amber-soft border-2 border-deep-ink flex items-center justify-center font-label text-label-sm">Z</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-deep-ink">Zoe</span>
+          </button>
+
+          <button type="button" class="ink-pill bg-warm-cream px-3.5 py-2 rounded-full inline-flex items-center gap-2 cursor-pointer">
+            <span class="w-6 h-6 rounded bg-violet-soft border-2 border-deep-ink flex items-center justify-center font-label text-label-sm">S</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-deep-ink">Sam</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Three Selectable Prompt Cards -->
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+        <!-- Mild -->
+        <button
+          type="button"
+          data-component-id="card-interactive-2"
+          data-component-type="card"
+          data-component-variant="interactive"
+          class="ink-card-interactive bg-surface-card rounded-lg p-gutter-md flex flex-col justify-between text-left gap-gutter-md cursor-pointer"
+        >
+          <span
+            data-component-id="badge-success"
+            data-component-type="badge"
+            data-component-variant="success"
+            class="ink-pill self-start bg-toxic-lime text-deep-ink px-3 py-1 rounded-full"
+          >
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">MILD</span>
+          </span>
+          <p data-design-text-token="title-md" class="font-title text-title-md text-deep-ink">
+            Rohan's 14 unread alarms
+          </p>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-ink-muted">Easy warm-up • +100 bonus</span>
+        </button>
+
+        <!-- Spicy -->
+        <button
+          type="button"
+          data-component-id="card-interactive-2"
+          data-component-type="card"
+          data-component-variant="interactive"
+          class="ink-card-interactive bg-amber-soft rounded-lg p-gutter-md flex flex-col justify-between text-left gap-gutter-md cursor-pointer"
+        >
+          <span
+            data-component-id="badge-warning"
+            data-component-type="badge"
+            data-component-variant="warning"
+            class="ink-pill self-start bg-flame-amber text-deep-ink px-3 py-1 rounded-full"
+          >
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">SPICY</span>
+          </span>
+          <p data-design-text-token="title-md" class="font-title text-title-md text-deep-ink">
+            Rohan's 4am Taco Bell order
+          </p>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-ink-muted">Crowd favorite • +200 bonus</span>
+        </button>
+
+        <!-- Savage -->
+        <button
+          type="button"
+          data-component-id="card-interactive-2"
+          data-component-type="card"
+          data-component-variant="interactive"
+          class="ink-card-interactive bg-surface-card rounded-lg p-gutter-md flex flex-col justify-between text-left gap-gutter-md cursor-pointer"
+        >
+          <span
+            data-component-id="badge-error"
+            data-component-type="badge"
+            data-component-variant="error"
+            class="ink-pill self-start bg-chili-red text-deep-ink px-3 py-1 rounded-full"
+          >
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">SAVAGE</span>
+          </span>
+          <p data-design-text-token="title-md" class="font-title text-title-md text-deep-ink">
+            Rohan's hairline in 2027
+          </p>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-ink-muted">Maximum burn • +350 bonus</span>
+        </button>
+      </section>
+
+      <!-- Compact Custom Roast Input -->
+      <footer class="pt-2 border-t-2 border-cream-muted flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm">
+        <label class="sr-only" for="custom-roast-input">Or write a custom roast</label>
+        <input
+          id="custom-roast-input"
+          type="text"
+          placeholder="Or write a custom roast..."
+          class="ink-input flex-1 bg-warm-cream text-deep-ink placeholder:text-ink-muted rounded px-4 py-2.5 font-body text-body-md"
+        >
+        <button type="button" class="ink-btn bg-primary text-on-primary px-5 py-2.5 rounded font-label text-label-lg cursor-pointer">
+          <span data-design-text-token="label-lg">Draw Custom</span>
+        </button>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
